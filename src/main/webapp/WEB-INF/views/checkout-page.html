@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Checkout</title>
+</head>
+<body>
+<h1>Trang thanh toan</h1>
+<p th:text="${message}">Gio hang cua ban dang trong.</p>
+
+<ul th:if="${not #lists.isEmpty(cart)}">
+    <li th:each="productId : ${cart}" th:text="${productId}">P001</li>
+</ul>
+
+<p>
+    <a th:href="@{/}">Tiep tuc mua sam</a>
+</p>
+</body>
+</html>

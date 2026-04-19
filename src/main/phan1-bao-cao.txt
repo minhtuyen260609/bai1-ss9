@@ -1,0 +1,23 @@
+PHAN 1 - BAO CAO PHAN TICH LOI "MAT TRI NHO" CUA GIO HANG
+
+1. Nguyen nhan chinh
+- Doan code dang luu gio hang bang request.setAttribute("myCart", cart).
+- Du lieu trong HttpServletRequest chi ton tai trong pham vi 1 request hien tai.
+- Sau khi add vao gio, controller tra ve "redirect:/checkout".
+- redirect khien trinh duyet tao ra 1 request moi toi /checkout.
+- Request moi khong con attribute duoc set trong request cu, nen request.getAttribute("myCart") tra ve null.
+- Vi vay trang checkout luon thay gio hang rong.
+
+2. Ket luan loi nam o dau
+- Loi goc nam o viec chon sai noi luu tru: dung HttpServletRequest de giu du lieu can song qua nhieu request.
+- redirect khong phai la loi, nhung no lam lo ro van de vi no tao ra request moi.
+
+3. Loi phu trong doan code goc
+- Luc doc gio hang lai dung key "syCart".
+- Luc ghi gio hang lai dung key "myCart".
+- Hai key khac nhau nen ngay ca trong cung 1 request cung co the doc sai du lieu.
+
+4. Cach sua dung
+- Dung HttpSession de luu gio hang.
+- Session song qua nhieu request cua cung 1 nguoi dung cho toi khi dong trinh duyet, het han session hoac thanh toan xong.
+- Khi do redirect sang /checkout, du lieu gio hang van con trong session va duoc hien thi dung.

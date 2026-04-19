@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - San pham</title>
+</head>
+<body>
+<h1>Danh sach san pham</h1>
+<p>
+    Gio hang hien co
+    <strong th:text="${cartSize}">0</strong>
+    san pham.
+</p>
+
+<div th:each="product : ${products}">
+    <form th:action="@{/add-to-cart}" method="post">
+        <input type="hidden" name="productId" th:value="${product}">
+        <button type="submit" th:text="'Them ' + ${product} + ' vao gio'">Them vao gio</button>
+    </form>
+</div>
+
+<p>
+    <a th:href="@{/checkout}">Di den trang thanh toan</a>
+</p>
+</body>
+</html>
